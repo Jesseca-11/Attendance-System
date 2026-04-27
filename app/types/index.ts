@@ -18,7 +18,7 @@ export interface Cohort {
   instructor: string;
   description: string;
 }
-export interface AttendanceRecorded {
+export interface AttendanceRecord {
   id: number;
   studentId: number;
   cohortId: number;
