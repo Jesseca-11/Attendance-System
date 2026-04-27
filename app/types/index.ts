@@ -18,21 +18,21 @@ export interface Cohort {
   instructor: string;
   description: string;
 }
-export interface AttendanceRecord {
+export interface AttendanceRecorded {
   id: number;
   studentId: number;
   cohortId: number;
-  date: string;               // 'YYYY-MM-DD'
+  date: string; // 'YYYY-MM-DD'
   status: AttendanceStatus;
-  checkInTime?: string;       // ISO timestamp, present/late only
+  checkInTime?: string; // ISO timestamp, present/late only
   note: string;
 }
 export interface MonthlySummary {
-  month: string;              // 'Feb 2026'
+  month: string; // 'Feb 2026'
   total: number;
   present: number;
   late: number;
   excused: number;
   absent: number;
-  percentage: number;         // (present + late) / total * 100
+  percentage: number; // (present + late) / total * 100
 }
