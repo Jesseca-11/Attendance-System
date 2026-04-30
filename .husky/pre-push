@@ -1,0 +1,7 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Clean .next cache to prevent file access errors on Windows
+rm -rf .next 2>/dev/null || rmdir /s /q .next 2>nul || true
+
+npm run test:push
