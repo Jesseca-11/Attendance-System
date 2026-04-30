@@ -16,8 +16,8 @@
     "prepare": "husky",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "cy:run:ci": "set NEXT_PUBLIC_API_URL=http://localhost:3003&& start-server-and-test \"concurrently \\\"npm run dev\\\" \\\"json-server --watch db.json --port 3003\\\"\" http://localhost:3000 cy:run",
-    "pw:test:ci":   "set NEXT_PUBLIC_API_URL=http://localhost:3003&& start-server-and-test \"concurrently \\\"npm run dev\\\" \\\"json-server --watch db.json --port 3003\\\"\" http://localhost:3000 \"playwright test\"",
+    "cy:run:ci": "start-server-and-test dev:all http://localhost:3000 cy:run",
+    "pw:test:ci": "start-server-and-test dev:all http://localhost:3000 \"playwright test\"",
      "test:push":    "jest --coverage && npm run cy:run:ci && npm run pw:test:ci"
   },
   "dependencies": {
