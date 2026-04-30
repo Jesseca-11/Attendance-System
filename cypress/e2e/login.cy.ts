@@ -7,6 +7,7 @@ describe('Login', () => {
     cy.url().should('include', '/student/dashboard');
   });
   it('redirects admin to /admin/dashboard', () => {
+    cy.contains('button', 'Admin').click();
     cy.get('[data-testid="email-input"]').type('admin@academy.com');
     cy.get('[data-testid="password-input"]').type('Admin1234!');
     cy.get('[data-testid="login-btn"]').click();
