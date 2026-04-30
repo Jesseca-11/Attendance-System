@@ -5,6 +5,7 @@ const config: Config = {
   testEnvironment: 'jest-environment-jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
+  testPathIgnorePatterns: ['/node_modules/', '/playwright/'],
   // Coverage — scope defined by exclusions, not inclusions.
   // Every file in lib/ is included automatically.
   // New files added to lib/utils/ or lib/ are covered without config changes.
