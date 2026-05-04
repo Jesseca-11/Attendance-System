@@ -20,7 +20,7 @@ Timeout: 5000ms
 
 Call log:
   - Expect "toHaveURL" with timeout 5000ms
-    8 × unexpected value "http://localhost:3000/login"
+    9 × unexpected value "http://localhost:3000/login"
 
 ```
 
@@ -72,13 +72,8 @@ Call log:
                 - button "Student" [ref=e52]: Student
                 - button "Admin" [ref=e54]: Admin
     - button "Open Next.js Dev Tools" [ref=e61] [cursor=pointer]:
-        - generic [ref=e64]:
-            - text: Compiling
-            - generic [ref=e65]:
-                - generic [ref=e66]: .
-                - generic [ref=e67]: .
-                - generic [ref=e68]: .
-    - alert [ref=e69]
+        - img [ref=e62]
+    - alert [ref=e67]
 ```
 
 # Test source
@@ -90,7 +85,7 @@ Call log:
   4  |   test.beforeEach(async ({ page }) => {
   5  |     await page.goto('/login');
   6  |     // await page.waitForLoadState('networkidle');
-  7  |     await page.getByTestId('login-btn').waitFor({ state: 'visible' });
+  7  |     // await page.getByTestId('login-btn').waitFor({ state: 'visible' });
   8  |   });
   9  |
   10 |   test('redirects student to dashboard', async ({ page }) => {
@@ -101,8 +96,8 @@ Call log:
      |                        ^ Error: expect(page).toHaveURL(expected) failed
   15 |   });
   16 |   test('redirects admin to dashboard', async ({ page }) => {
-  17 |     await page.getByTestId('email-input').fill('admin@academy.com');
-  18 |     await page.getByRole('button', { name: 'Admin' }).click();
+  17 |     await page.getByRole('button', { name: 'Admin' }).click();
+  18 |     await page.getByTestId('email-input').fill('admin@academy.com');
   19 |     await page.getByTestId('password-input').fill('Admin1234!');
   20 |     await page.getByTestId('login-btn').click();
   21 |     await expect(page).toHaveURL(/admin\/dashboard/);
