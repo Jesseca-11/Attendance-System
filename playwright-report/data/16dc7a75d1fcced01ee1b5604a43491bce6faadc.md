@@ -6,28 +6,28 @@
 
 # Test info
 
-- Name: e2e\login.spec.ts >> Login >> redirects student to dashboard
-- Location: playwright\e2e\login.spec.ts:10:7
+- Name: e2e\login.spec.ts >> Login >> redirects admin to dashboard
+- Location: playwright\e2e\login.spec.ts:14:7
 
 # Error details
 
 ```
 Error: expect(page).toHaveURL(expected) failed
 
-Expected pattern: /student\/dashboard/
+Expected pattern: /admin\/dashboard/
 Received string:  "http://localhost:3000/login"
-Timeout: 5000ms
+Timeout: 10000ms
 
 Call log:
-  - Expect "toHaveURL" with timeout 5000ms
-    9 × unexpected value "http://localhost:3000/login"
+  - Expect "toHaveURL" with timeout 10000ms
+    13 × unexpected value "http://localhost:3000/login"
 
 ```
 
 # Page snapshot
 
 ```yaml
-- generic [active] [ref=e1]:
+- generic [ref=e1]:
     - generic [ref=e2]:
         - generic [ref=e3]:
             - heading "ACADEMY" [level=4] [ref=e5]
@@ -53,27 +53,27 @@ Call log:
                     - heading "Welcome back" [level=2] [ref=e33]
                     - paragraph [ref=e34]: Sign in your academy account
                 - generic [ref=e35]:
-                    - paragraph [ref=e36]: Invalid Email or Password
+                    - paragraph [ref=e36]: This account is not a student account
                     - generic [ref=e37]:
                         - generic [ref=e38]: Email address
-                        - textbox "Email address" [ref=e39]
+                        - textbox "Email address" [ref=e39]: admin@academy.com
                     - generic [ref=e40]:
                         - generic [ref=e41]: Password
                         - generic [ref=e42]:
-                            - textbox "Password" [ref=e43]: Student123!
+                            - textbox "Password" [ref=e43]: Admin1234!
                             - button [ref=e44]:
                                 - img [ref=e45]
-                    - button "Sign in" [ref=e48] [cursor=pointer]
+                    - button "Sign in" [active] [ref=e48] [cursor=pointer]
                 - paragraph [ref=e49]:
                     - text: Forgot your password?
-                    - link "Contact your instructor" [ref=e50]:
+                    - link "Contact your instructor" [ref=e50] [cursor=pointer]:
                         - /url: '#'
             - generic [ref=e51] [cursor=pointer]:
                 - button "Student" [ref=e52]: Student
                 - button "Admin" [ref=e54]: Admin
     - button "Open Next.js Dev Tools" [ref=e61] [cursor=pointer]:
         - img [ref=e62]
-    - alert [ref=e67]
+    - alert [ref=e65]
 ```
 
 # Test source
@@ -84,24 +84,22 @@ Call log:
   3  | test.describe('Login', () => {
   4  |   test.beforeEach(async ({ page }) => {
   5  |     await page.goto('/login');
-  6  |     // await page.waitForLoadState('networkidle');
-  7  |     // await page.getByTestId('login-btn').waitFor({ state: 'visible' });
-  8  |   });
-  9  |
-  10 |   test('redirects student to dashboard', async ({ page }) => {
-  11 |     await page.getByTestId('email-input').fill('ada@academy.com');
-  12 |     await page.getByTestId('password-input').fill('Student123!');
-  13 |     await page.getByTestId('login-btn').click();
-> 14 |     await expect(page).toHaveURL(/student\/dashboard/);
+  6  |   });
+  7  |
+  8  |   test('redirects student to dashboard', async ({ page }) => {
+  9  |     await page.getByTestId('email-input').pressSequentially('ada@academy.com');
+  10 |     await page.getByTestId('password-input').pressSequentially('Student123!');
+  11 |     await page.getByTestId('login-btn').click();
+  12 |     await expect(page).toHaveURL(/student\/dashboard/, { timeout: 10000 });
+  13 |   });
+  14 |   test('redirects admin to dashboard', async ({ page }) => {
+  15 |     // await page.getByRole('button', { name: 'Admin' }).click();
+  16 |     await page.getByTestId('email-input').pressSequentially('admin@academy.com');
+  17 |     await page.getByTestId('password-input').pressSequentially('Admin1234!');
+  18 |     await page.getByTestId('login-btn').click();
+> 19 |     await expect(page).toHaveURL(/admin\/dashboard/, { timeout: 10000 });
      |                        ^ Error: expect(page).toHaveURL(expected) failed
-  15 |   });
-  16 |   test('redirects admin to dashboard', async ({ page }) => {
-  17 |     await page.getByRole('button', { name: 'Admin' }).click();
-  18 |     await page.getByTestId('email-input').fill('admin@academy.com');
-  19 |     await page.getByTestId('password-input').fill('Admin1234!');
-  20 |     await page.getByTestId('login-btn').click();
-  21 |     await expect(page).toHaveURL(/admin\/dashboard/);
-  22 |   });
-  23 | });
-  24 |
+  20 |   });
+  21 | });
+  22 |
 ```

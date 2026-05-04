@@ -12,7 +12,7 @@ test.describe('Login', () => {
     await expect(page).toHaveURL(/student\/dashboard/, { timeout: 10000 });
   });
   test('redirects admin to dashboard', async ({ page }) => {
-    // await page.getByRole('button', { name: 'Admin' }).click();
+    await page.getByRole('button', { name: 'Admin' }).click();
     await page.getByTestId('email-input').pressSequentially('admin@academy.com');
     await page.getByTestId('password-input').pressSequentially('Admin1234!');
     await page.getByTestId('login-btn').click();
