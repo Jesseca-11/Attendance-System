@@ -21,8 +21,8 @@ describe('Login', () => {
   });
   it('shows error message for wrong credentials', () => {
     cy.intercept('GET', '**/users?email=*', { body: [] }); // no match
-    cy.get('[data-testid="email-input"]').should('be.visible').clear().type('wrong@email.com');
-    cy.get('[data-testid="password-input"]').clear().type('wrongpass');
+    cy.get('[data-testid="email-input"]').type('wrong@email.com', { delay: 50 });
+    cy.get('[data-testid="password-input"]').type('wrongpass', { delay: 50 });
     cy.get('[data-testid="login-btn"]').click();
     cy.get('[data-testid="login-error"]').should('be.visible');
   });
